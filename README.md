@@ -45,7 +45,7 @@ Click **Load Session**. The app fetches and processes data from FastF1. Initial 
 
 ## Local Development
 
-**Requirements:** Node.js 18+, Python 3.9+
+**Requirements:** Node.js 18+, Python 3.10+, a Formula 1 account
 
 ### Setup
 
@@ -58,7 +58,11 @@ cd slipstreams-f1
 npm install
 
 # Install backend dependencies
-pip install fastf1 fastapi uvicorn
+pip install -r backend/requirements.txt
+
+# Sign FastF1 in to your Formula 1 account (see below)
+export F1_USERNAME="you@example.com"
+export F1_PASSWORD="your-f1-password"
 
 # Start the backend
 uvicorn backend.main:app --reload --port 8000
@@ -68,6 +72,12 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Formula 1 account
+
+Formula 1's live-timing server, which FastF1 reads lap data from, now rejects requests that aren't signed in. FastF1 signs in with the `F1_USERNAME` and `F1_PASSWORD` environment variables. If they aren't set, schedules and results still load, but the position chart and tyre strategy show "Lap data unavailable" for every race.
+
+Never commit these values. Set them in your shell, in a local `.env` file that git ignores, or in your hosting provider's environment settings.
 
 ---
 
@@ -96,6 +106,7 @@ To deploy your own instance:
 2. Import the fork into [Vercel](https://vercel.com)
 3. Set the required environment variable: `NEXT_PUBLIC_API_URL` pointing to your backend
 4. Deploy the backend to Render by connecting the same repository and setting the start command to `uvicorn backend.main:app --host 0.0.0.0 --port $PORT --workers 1`
+5. In the Render service's environment settings, set `F1_USERNAME` and `F1_PASSWORD` to your Formula 1 account (see [Formula 1 account](#formula-1-account))
 
 ---
 

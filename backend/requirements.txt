@@ -9,24 +9,24 @@ httpcore==1.0.5
 httpx==0.27.0
 h11==0.14.0
 requests==2.31.0
-requests-cache==1.2.0
+requests-cache==1.3.1
 urllib3==2.2.1
 certifi==2024.2.2
 charset-normalizer==3.3.2
 idna==3.7
-url-normalize==1.4.3
+url-normalize==2.2.1
 
 # F1 data
-fastf1>=3.8.3
+fastf1==3.10.0
 timple==0.1.8
 signalrcore==1.0.2
 websockets==12.0
 RapidFuzz==3.8.1
 
 # Data science
-numpy==1.26.4
-pandas==2.2.2
-scipy==1.13.0
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
 
 # Pydantic / typing
 pydantic==2.7.1
@@ -59,4 +59,3 @@ cffi==1.16.0
 # Other
 annotated-doc==0.0.4
 pyparsing==3.1.2
-msgpack==1.1.2

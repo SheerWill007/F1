@@ -8,6 +8,6 @@ def load_results_session(year: int, round_number: int, session_type: str):
         telemetry=False,
         weather=False,
         messages=False,
-        livedata=False,
+        livedata=None,
     )
     return session
